@@ -1,6 +1,14 @@
 Rails.application.routes.draw do
-  get "cards/sort"
-  get "boards/show"
+  root "boards#show"
+
+  resources :boards, only: [ :show ] do
+    collection { patch :sort }
+  end
+
+  resources :cards, only: [] do
+    member { patch :sort }
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
